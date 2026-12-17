@@ -57,9 +57,7 @@ void ALZBotCharacter::Tick(float DeltaSeconds)
         const bool bRightBlocked=GetWorld()->LineTraceSingleByChannel(RightHit,Start,Start+RightDir*240.f,ECC_Visibility,Params);
         if(!bLeftBlocked&&!bRightBlocked)
         {
-            const float LeftDistance=FVector::DistSquared(LeftHit.Location,Start);
-            const float RightDistance=FVector::DistSquared(RightHit.Location,Start);
-            MoveDirection=LeftDistance>=RightDistance?LeftDir:RightDir;
+            MoveDirection=(GetUniqueID()%2==0)?LeftDir:RightDir;
         }
         else if(!bLeftBlocked) MoveDirection=LeftDir;
         else if(!bRightBlocked) MoveDirection=RightDir;
