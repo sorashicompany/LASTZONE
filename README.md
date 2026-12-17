@@ -1,11 +1,24 @@
-# LAST ZONE — UE 5.8 foundation
+# LASTZONE
 
-This is the initial C++ project scaffold for a Windows third-person arena prototype targeting Unreal Engine 5.8. Install 5.8.4 in the Epic Games Launcher; the project EngineAssociation is 5.8.
+A small, offline Unreal Engine 5.8 C++ arena prototype.
 
-Included in this first commit: project/module files, third-person character movement, sprint, jump, first/third-person camera toggle, basic HUD and keyboard/mouse mappings.
+## Current prototype features
+- Third-person character camera with V toggle to first person.
+- WASD movement, mouse look, Space jump and Shift sprint.
+- Runtime-generated test arena with floor, perimeter walls and simple cover blocks.
+- Six simple rival bots that move toward the player.
+- E performs a short-range, non-weapon tag against the nearest rival (two tags eliminate a rival).
+- Player energy, rival count, and a gradually shrinking safe area. Leaving the safe area drains energy.
+- Basic HUD with match status.
 
-Next milestones: greybox map and navigation, bot AI, match loop and safe zone, health and equipment, polished UMG front-end and HUD, audio/animation, packaging.
+## Open in Unreal Engine
+1. Install Unreal Engine 5.8 and a compatible C++ toolchain.
+2. Clone this repository.
+3. Right-click LASTZONE.uproject and generate IDE project files if prompted.
+4. Open LASTZONE.uproject and allow UnrealBuildTool to compile the C++ module.
+5. Press Play in the editor.
 
-Open LASTZONE.uproject after generating Visual Studio project files. Build target LASTZONEEditor / Development Editor / Win64. The code has not been compiled in an installed Unreal Editor in this environment, so treat this as an initial source scaffold, not a verified build.
+The arena is spawned at runtime by the GameMode, so a separate .umap is not required for this prototype. If the editor opens an empty startup level, create/open an empty level and press Play.
 
-Controls: WASD, mouse, Shift, Space, V.
+## Current limitations
+This is an early local single-player prototype, not a finished or networked battle royale. Bot pathfinding, polished character meshes/animations, audio, proper menu screens, loot, saving, multiplayer, and packaged Windows build remain to be implemented. The source has not yet been compiled or play-tested in an installed UE 5.8 environment.

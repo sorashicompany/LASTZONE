@@ -15,7 +15,19 @@ ALZCharacter::ALZCharacter()
     GetCharacterMovement()->bOrientRotationToMovement=true; GetCharacterMovement()->MaxWalkSpeed=450.f;
 }
 void ALZCharacter::BeginPlay(){ Super::BeginPlay(); Health=MaxHealth; }
-void ALZCharacter::Tick(float DeltaSeconds){ Super::Tick(DeltaSeconds); }
+float ALZCharacter::GetSafeZoneRadius() const
+{
+    const float Elapsed=GetWorld()?GetWorld()->GetTimeSeconds():0.f;
+    return FMath::Lerp(2300.f,450.f,FMath::Clamp(Elapsed/180.f,0.f,1.f));
+}
+void ALZCharacter::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if(bEliminated)return;
+    const FVector P=GetActorLocation();
+    const float Radius=GetSafeZoneRadius();
+    if(FVector2D(P.X,P.Y).Size()>Radius) ReceiveZoneDamage(5.f*DeltaSeconds);
+}
 void ALZCharacter::SetupPlayerInputComponent(UInputComponent* I)
 {
     Super::SetupPlayerInputComponent(I);

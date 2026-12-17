@@ -15,6 +15,7 @@ public:
     UFUNCTION(BlueprintCallable, Category="LASTZONE|Match") void ApplyTagHit(float Amount);
     float GetHealth() const { return Health; }
     float GetMaxHealth() const { return MaxHealth; }
+    float GetSafeZoneRadius() const;
     bool IsEliminated() const { return bEliminated; }
 protected:
     virtual void BeginPlay() override;
