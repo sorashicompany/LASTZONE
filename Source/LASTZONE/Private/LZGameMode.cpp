@@ -1,6 +1,7 @@
 #include "LZGameMode.h"
 #include "LZCharacter.h"
 #include "LZBotCharacter.h"
+#include "LZPickup.h"
 #include "LZHUD.h"
 #include "Engine/World.h"
 #include "Engine/StaticMesh.h"
@@ -10,7 +11,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Components/StaticMeshComponent.h"
 ALZGameMode::ALZGameMode(){ DefaultPawnClass=ALZCharacter::StaticClass(); HUDClass=ALZHUD::StaticClass(); }
-void ALZGameMode::BeginPlay(){ Super::BeginPlay(); BuildArena(); SpawnBots(); }
+void ALZGameMode::BeginPlay(){ Super::BeginPlay(); BuildArena(); SpawnBots(); SpawnPickups(); }
 void ALZGameMode::BuildArena()
 {
     UStaticMesh* Cube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
@@ -32,6 +33,10 @@ void ALZGameMode::BuildArena()
 void ALZGameMode::SpawnBots()
 {
     for(int32 I=0;I<BotCount;++I){ const float A=2.f*PI*I/BotCount; const FVector P(FMath::Cos(A)*1450.f,FMath::Sin(A)*1450.f,120.f); GetWorld()->SpawnActor<ALZBotCharacter>(ALZBotCharacter::StaticClass(),P,FRotator(0,FMath::RadiansToDegrees(A)+180.f,0)); }
+}
+void ALZGameMode::SpawnPickups()
+{
+    for(int32 I=0;I<8;++I){ const float A=2.f*PI*I/8.f+PI/8.f; const FVector P(FMath::Cos(A)*720.f,FMath::Sin(A)*720.f,55.f); GetWorld()->SpawnActor<ALZPickup>(ALZPickup::StaticClass(),P,FRotator::ZeroRotator); }
 }
 AActor* ALZGameMode::ChoosePlayerStart_Implementation(AController* Player)
 {

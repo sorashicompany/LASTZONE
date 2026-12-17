@@ -29,19 +29,25 @@ ALZCharacter::ALZCharacter()
     HeadVisual->SetRelativeLocation(FVector(0,0,83)); HeadVisual->SetRelativeScale3D(FVector(.28f));
     HeadVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
-void ALZCharacter::BeginPlay(){ Super::BeginPlay(); Health=MaxHealth; }
+void ALZCharacter::BeginPlay(){ Super::BeginPlay(); Health=MaxHealth; Stamina=MaxStamina; }
 float ALZCharacter::GetSafeZoneRadius() const
 {
     const float Elapsed=GetWorld()?GetWorld()->GetTimeSeconds():0.f;
-    return FMath::Lerp(2300.f,450.f,FMath::Clamp(Elapsed/180.f,0.f,1.f));
+    return FMath::Lerp(2300.f,450.f,FMath::Clamp((Elapsed-15.f)/180.f,0.f,1.f));
 }
 void ALZCharacter::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     if(bEliminated)return;
+    TagCooldown=FMath::Max(0.f,TagCooldown-DeltaSeconds);
+    if(bSprinting && Stamina>0.f)
+    {
+        Stamina=FMath::Max(0.f,Stamina-SprintDrainPerSecond*DeltaSeconds);
+        if(Stamina<=0.f) SprintOff();
+    }
+    else if(!bSprinting) Stamina=FMath::Min(MaxStamina,StaminaRegenPerSecond*DeltaSeconds+Stamina);
     const FVector P=GetActorLocation();
-    const float Radius=GetSafeZoneRadius();
-    if(FVector2D(P.X,P.Y).Size()>Radius) ReceiveZoneDamage(5.f*DeltaSeconds);
+    if(FVector2D(P.X,P.Y).Size()>GetSafeZoneRadius()) ReceiveZoneDamage(5.f*DeltaSeconds);
 }
 void ALZCharacter::SetupPlayerInputComponent(UInputComponent* I)
 {
@@ -57,14 +63,16 @@ void ALZCharacter::SetupPlayerInputComponent(UInputComponent* I)
 }
 void ALZCharacter::MoveForward(float V){ if(Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::X),V); }
 void ALZCharacter::MoveRight(float V){ if(Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::Y),V); }
-void ALZCharacter::SprintOn(){GetCharacterMovement()->MaxWalkSpeed=700.f;}
-void ALZCharacter::SprintOff(){GetCharacterMovement()->MaxWalkSpeed=450.f;}
+void ALZCharacter::SprintOn(){ if(!bEliminated&&Stamina>1.f){bSprinting=true;GetCharacterMovement()->MaxWalkSpeed=700.f;} }
+void ALZCharacter::SprintOff(){bSprinting=false;GetCharacterMovement()->MaxWalkSpeed=450.f;}
 void ALZCharacter::CameraToggle(){bFP=!bFP; Boom->TargetArmLength=bFP?0.f:320.f; Camera->SetRelativeLocation(bFP?FVector(0,0,12):FVector::ZeroVector);}
-void ALZCharacter::ReceiveZoneDamage(float Amount){ if(bEliminated||Amount<=0.f)return; Health=FMath::Max(0.f,Health-Amount); if(Health<=0.f){bEliminated=true; DisableInput(nullptr); GetCharacterMovement()->DisableMovement();}}
-void ALZCharacter::ApplyTagHit(float Amount){ if(bEliminated||Amount<=0.f)return; Health=FMath::Max(0.f,Health-Amount); if(Health<=0.f){bEliminated=true; Destroy();}}
+void ALZCharacter::ReceiveZoneDamage(float Amount){ if(bEliminated||Amount<=0.f)return; Health=FMath::Max(0.f,Health-Amount); if(Health<=0.f){bEliminated=true; SprintOff(); DisableInput(nullptr); GetCharacterMovement()->DisableMovement();}}
+void ALZCharacter::ApplyTagHit(float Amount){ if(bEliminated||Amount<=0.f)return; ReceiveZoneDamage(Amount); }
+void ALZCharacter::ApplyHealing(float Amount){ if(!bEliminated&&Amount>0.f) Health=FMath::Min(MaxHealth,Health+Amount); }
 void ALZCharacter::TryTag()
 {
-    if(bEliminated)return;
+    if(bEliminated||TagCooldown>0.f)return;
+    TagCooldown=TagCooldownSeconds;
     TArray<AActor*> Bots; UGameplayStatics::GetAllActorsOfClass(GetWorld(),ALZBotCharacter::StaticClass(),Bots);
     ALZBotCharacter* Closest=nullptr; float Best=TagRange;
     for(AActor* A:Bots){ auto* Bot=Cast<ALZBotCharacter>(A); if(!Bot||Bot->IsEliminated())continue; const float D=FVector::Dist(GetActorLocation(),Bot->GetActorLocation()); if(D<Best){Best=D;Closest=Bot;} }
@@ -79,9 +87,4 @@ void ALZCharacter::TogglePause()
     UGameplayStatics::SetGamePaused(this,bPause);
     PC->SetShowMouseCursor(bPause);
 }
-void ALZCharacter::RestartMatch()
-{
-    if(!GetWorld())return;
-    const FName CurrentLevel(*GetWorld()->GetName());
-    UGameplayStatics::OpenLevel(this,CurrentLevel);
-}
+void ALZCharacter::RestartMatch(){ if(GetWorld()) UGameplayStatics::OpenLevel(this,FName(*GetWorld()->GetName())); }

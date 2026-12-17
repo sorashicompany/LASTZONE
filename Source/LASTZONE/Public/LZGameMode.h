@@ -15,4 +15,5 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Match") float ArenaHalfSize = 2400.f;
     void BuildArena();
     void SpawnBots();
+    void SpawnPickups();
 };
