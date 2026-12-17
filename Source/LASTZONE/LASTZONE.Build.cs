@@ -1,2 +1,9 @@
 using UnrealBuildTool;
-public class LASTZONE : ModuleRules { public LASTZONE(ReadOnlyTargetRules Target) : base(Target) { PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs; PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "AIModule", "NavigationSystem", "UMG", "Slate", "SlateCore" }); } }
+public class LASTZONE : ModuleRules
+{
+    public LASTZONE(ReadOnlyTargetRules Target) : base(Target)
+    {
+        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+        PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "AIModule", "NavigationSystem", "UMG", "Slate", "SlateCore" });
+    }
+}
