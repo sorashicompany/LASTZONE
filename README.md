@@ -11,7 +11,8 @@ A local, offline Unreal Engine 5.8 C++ arena-survival prototype for Windows.
 - E performs a short-range, non-weapon tag against the nearest rival; two successful tags eliminate a rival. A short cooldown prevents repeated instant tagging.
 - Player energy, elimination state, rival count and match win/loss HUD.
 - Safe area starts shrinking after a short grace period; remaining outside drains energy.
-- Eight collectible energy orbs restore player energy when collected.
+- Eight collectible orbs alternate between health restoration and shield recharge.
+- Shield absorbs incoming tag and safe-zone damage before player energy is reduced.
 - Escape pauses/resumes; R restarts the current level, including after elimination and while paused.
 
 ## Open in Unreal Engine
