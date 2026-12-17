@@ -9,6 +9,7 @@ class LASTZONE_API ALZGameMode : public AGameModeBase
 public:
     ALZGameMode();
     virtual void BeginPlay() override;
+    virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
 protected:
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Match") int32 BotCount = 6;
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Match") float ArenaHalfSize = 2400.f;

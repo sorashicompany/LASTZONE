@@ -19,7 +19,7 @@ A small, offline Unreal Engine 5.8 C++ arena prototype.
 4. Open LASTZONE.uproject and allow UnrealBuildTool to compile the C++ module.
 5. Press Play in the editor.
 
-The arena is spawned at runtime by the GameMode, so a separate .umap is not required for this prototype. If the editor opens an empty startup level, create/open an empty level and press Play.
+The arena and a default player start are spawned at runtime by the GameMode, so a separate .umap is not required for this prototype. If the editor opens an empty startup level, create/open an empty level and press Play.
 
 ## Current limitations
 This is an early local single-player prototype, not a finished or networked battle royale. Bot pathfinding, polished character meshes/animations, audio, a full front-end menu, loot, saving, multiplayer, and packaged Windows build remain to be implemented. The source has not yet been compiled or play-tested in an installed UE 5.8 environment.
