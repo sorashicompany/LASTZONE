@@ -10,6 +10,7 @@ A small, offline Unreal Engine 5.8 C++ arena prototype.
 - E performs a short-range, non-weapon tag against the nearest rival (two tags eliminate a rival).
 - Player energy, rival count, and a gradually shrinking safe area. Leaving the safe area drains energy.
 - Basic HUD with match status.
+- Escape pauses/resumes the match; R restarts the current level (also while paused).
 
 ## Open in Unreal Engine
 1. Install Unreal Engine 5.8 and a compatible C++ toolchain.
@@ -21,4 +22,4 @@ A small, offline Unreal Engine 5.8 C++ arena prototype.
 The arena is spawned at runtime by the GameMode, so a separate .umap is not required for this prototype. If the editor opens an empty startup level, create/open an empty level and press Play.
 
 ## Current limitations
-This is an early local single-player prototype, not a finished or networked battle royale. Bot pathfinding, polished character meshes/animations, audio, proper menu screens, loot, saving, multiplayer, and packaged Windows build remain to be implemented. The source has not yet been compiled or play-tested in an installed UE 5.8 environment.
+This is an early local single-player prototype, not a finished or networked battle royale. Bot pathfinding, polished character meshes/animations, audio, a full front-end menu, loot, saving, multiplayer, and packaged Windows build remain to be implemented. The source has not yet been compiled or play-tested in an installed UE 5.8 environment.

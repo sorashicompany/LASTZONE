@@ -7,6 +7,7 @@
 #include "Engine/World.h"
 #include "Components/StaticMeshComponent.h"
 #include "UObject/ConstructorHelpers.h"
+#include "GameFramework/PlayerController.h"
 ALZCharacter::ALZCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
@@ -51,6 +52,8 @@ void ALZCharacter::SetupPlayerInputComponent(UInputComponent* I)
     I->BindAction("Sprint",IE_Pressed,this,&ALZCharacter::SprintOn); I->BindAction("Sprint",IE_Released,this,&ALZCharacter::SprintOff);
     I->BindAction("CameraToggle",IE_Pressed,this,&ALZCharacter::CameraToggle);
     I->BindAction("Tag",IE_Pressed,this,&ALZCharacter::TryTag);
+    FInputActionBinding& PauseBinding=I->BindAction("Pause",IE_Pressed,this,&ALZCharacter::TogglePause); PauseBinding.bExecuteWhenPaused=true;
+    FInputActionBinding& RestartBinding=I->BindAction("Restart",IE_Pressed,this,&ALZCharacter::RestartMatch); RestartBinding.bExecuteWhenPaused=true;
 }
 void ALZCharacter::MoveForward(float V){ if(Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::X),V); }
 void ALZCharacter::MoveRight(float V){ if(Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::Y),V); }
@@ -66,4 +69,19 @@ void ALZCharacter::TryTag()
     ALZBotCharacter* Closest=nullptr; float Best=TagRange;
     for(AActor* A:Bots){ auto* Bot=Cast<ALZBotCharacter>(A); if(!Bot||Bot->IsEliminated())continue; const float D=FVector::Dist(GetActorLocation(),Bot->GetActorLocation()); if(D<Best){Best=D;Closest=Bot;} }
     if(Closest) Closest->ApplyTagHit(50.f);
+}
+void ALZCharacter::TogglePause()
+{
+    if(!GetWorld())return;
+    APlayerController* PC=Cast<APlayerController>(Controller);
+    if(!PC)return;
+    const bool bPause=!UGameplayStatics::IsGamePaused(this);
+    UGameplayStatics::SetGamePaused(this,bPause);
+    PC->SetShowMouseCursor(bPause);
+}
+void ALZCharacter::RestartMatch()
+{
+    if(!GetWorld())return;
+    const FName CurrentLevel(*GetWorld()->GetName());
+    UGameplayStatics::OpenLevel(this,CurrentLevel);
 }

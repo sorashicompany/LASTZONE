@@ -26,6 +26,8 @@ protected:
     void SprintOff();
     void CameraToggle();
     void TryTag();
+    void TogglePause();
+    void RestartMatch();
     UPROPERTY(VisibleAnywhere) TObjectPtr<USpringArmComponent> Boom;
     UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Camera;
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Match") float MaxHealth = 100.f;

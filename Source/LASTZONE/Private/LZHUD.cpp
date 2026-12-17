@@ -22,5 +22,10 @@ void ALZHUD::DrawHUD()
     FCanvasTextItem Count(FVector2D(32,156),FText::FromString(FString::Printf(TEXT("RIVALS LEFT: %d"),Alive)),F,FLinearColor(1.f,.8f,.25f)); Canvas->DrawItem(Count);
     if(Player&&Player->IsEliminated()){ FCanvasTextItem End(FVector2D(Canvas->SizeX*.42f,Canvas->SizeY*.45f),FText::FromString(TEXT("MATCH OVER")),F,FLinearColor::Red); Canvas->DrawItem(End); }
     else if(Alive==0){ FCanvasTextItem Win(FVector2D(Canvas->SizeX*.42f,Canvas->SizeY*.45f),FText::FromString(TEXT("AREA CLEARED - YOU WIN")),F,FLinearColor::Green); Canvas->DrawItem(Win); }
+    if(GetWorld()&&GetWorld()->IsPaused())
+    {
+        FCanvasTextItem Pause(FVector2D(Canvas->SizeX*.43f,Canvas->SizeY*.40f),FText::FromString(TEXT("PAUSED")),F,FLinearColor(0.1f,.9f,.85f)); Pause.Scale=FVector2D(1.8f,1.8f); Canvas->DrawItem(Pause);
+        FCanvasTextItem PauseHint(FVector2D(Canvas->SizeX*.35f,Canvas->SizeY*.50f),FText::FromString(TEXT("ESC - RESUME     R - RESTART MATCH")),F,FLinearColor::White); Canvas->DrawItem(PauseHint);
+    }
     FCanvasTextItem Hints(FVector2D(32,Canvas->SizeY-56),FText::FromString(TEXT("WASD MOVE | SHIFT SPRINT | SPACE JUMP | V CAMERA | E TAG NEARBY RIVALS")),F,FLinearColor::White); Hints.Scale=FVector2D(.7f,.7f); Canvas->DrawItem(Hints);
 }
