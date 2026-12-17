@@ -7,7 +7,7 @@ A local, offline Unreal Engine 5.8 C++ arena-survival prototype for Windows.
 - WASD movement, mouse look, Space jump, Shift sprint.
 - Sprint consumes stamina; stamina regenerates while not sprinting.
 - Runtime-generated arena floor, perimeter walls and cover blocks.
-- Six rival bots that pursue the player and apply close-range energy damage.
+- Six rival bots that pursue the player, steer around nearby obstacles with directional traces, spread out to reduce crowding, and apply close-range energy damage. This is lightweight steering, not full navigation-mesh pathfinding.
 - E performs a short-range, non-weapon tag against the nearest rival; two successful tags eliminate a rival. A short cooldown prevents repeated instant tagging.
 - Player energy, elimination state, rival count and match win/loss HUD.
 - Safe area starts shrinking after a short grace period; remaining outside drains energy.

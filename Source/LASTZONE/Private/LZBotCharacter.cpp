@@ -40,7 +40,7 @@ void ALZBotCharacter::Tick(float DeltaSeconds)
 
     const FVector Desired=ToPlayer.GetSafeNormal();
     FVector MoveDirection=Desired;
-    const FVector Start=GetActorLocation()+FVector(0,0,45.f);
+    const FVector Start=GetActorLocation()+FVector(0,0,20.f);
     const FVector ForwardEnd=Start+Desired*260.f;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(LZBotAvoidance),false);
     Params.AddIgnoredActor(this);
