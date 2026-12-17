@@ -30,6 +30,8 @@ protected:
     void MoveRight(float V);
     void SprintOn();
     void SprintOff();
+    void CrouchOn();
+    void CrouchOff();
     void CameraToggle();
     void TryTag();
     void TogglePause();
@@ -48,6 +50,7 @@ protected:
     float Stamina = 100.f;
     float TagCooldown = 0.f;
     bool bSprinting = false;
+    bool bCrouchHeld = false;
     bool bFP = false;
     bool bEliminated = false;
 };

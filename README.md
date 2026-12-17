@@ -5,7 +5,10 @@ A local, offline Unreal Engine 5.8 C++ arena-survival prototype for Windows.
 ## Implemented prototype mechanics
 - Third-person camera with V toggle to first person.
 - WASD movement, mouse look, Space jump, Shift sprint.
-- Sprint consumes stamina; stamina regenerates while not sprinting.
+- Sprint consumes stamina; stamina regenerates while not sprinting. Sprinting smoothly widens the camera field of view.
+- Hold Left Ctrl to crouch; crouching reduces movement speed and cancels sprint.
+- Tuned acceleration, braking, ground friction, air control and jump impulse for more responsive movement.
+- Mouse look sensitivity has a lower default scale for finer camera control.
 - Runtime-generated arena floor, perimeter walls and cover blocks.
 - Six rival bots that pursue the player, steer around nearby obstacles with directional traces, spread out to reduce crowding, and apply close-range energy damage. This is lightweight steering, not full navigation-mesh pathfinding.
 - E performs a short-range, non-weapon tag against the nearest rival; two successful tags eliminate a rival. A short cooldown prevents repeated instant tagging.

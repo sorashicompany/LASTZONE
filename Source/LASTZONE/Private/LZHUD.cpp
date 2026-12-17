@@ -28,5 +28,5 @@ void ALZHUD::DrawHUD()
         FCanvasTextItem Pause(FVector2D(Canvas->SizeX*.43f,Canvas->SizeY*.40f),FText::FromString(TEXT("PAUSED")),F,FLinearColor(0.1f,.9f,.85f)); Pause.Scale=FVector2D(1.8f,1.8f); Canvas->DrawItem(Pause);
         FCanvasTextItem PauseHint(FVector2D(Canvas->SizeX*.35f,Canvas->SizeY*.50f),FText::FromString(TEXT("ESC - RESUME     R - RESTART MATCH")),F,FLinearColor::White); Canvas->DrawItem(PauseHint);
     }
-    FCanvasTextItem Hints(FVector2D(32,Canvas->SizeY-56),FText::FromString(TEXT("WASD MOVE | SHIFT SPRINT | SPACE JUMP | V CAMERA | E TAG | GREEN ORBS HEAL | BLUE ORBS RESTORE SHIELD")),F,FLinearColor::White); Hints.Scale=FVector2D(.7f,.7f); Canvas->DrawItem(Hints);
+    FCanvasTextItem Hints(FVector2D(32,Canvas->SizeY-56),FText::FromString(TEXT("WASD MOVE | SHIFT SPRINT | CTRL CROUCH | SPACE JUMP | V CAMERA | E TAG | GREEN ORBS HEAL | BLUE ORBS RESTORE SHIELD")),F,FLinearColor::White); Hints.Scale=FVector2D(.7f,.7f); Canvas->DrawItem(Hints);
 }
