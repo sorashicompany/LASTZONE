@@ -15,11 +15,12 @@ void ALZHUD::DrawHUD()
     {
         auto DrawLine=[this,F](float Y,const FString& S,const FLinearColor& C){ FCanvasTextItem Item(FVector2D(32,Y),FText::FromString(S),F,C); Canvas->DrawItem(Item); };
         DrawLine(88,FString::Printf(TEXT("ENERGY: %d / %d"),FMath::RoundToInt(Player->GetHealth()),FMath::RoundToInt(Player->GetMaxHealth())),FLinearColor::White);
-        DrawLine(122,FString::Printf(TEXT("STAMINA: %d / %d"),FMath::RoundToInt(Player->GetStamina()),FMath::RoundToInt(Player->GetMaxStamina())),FLinearColor(0.3f,.8f,1.f));
-        DrawLine(156,FString::Printf(TEXT("SAFE AREA RADIUS: %d"),FMath::RoundToInt(Player->GetSafeZoneRadius())),FLinearColor(0.2f,.85f,.8f));
+        DrawLine(122,FString::Printf(TEXT("SHIELD: %d / %d"),FMath::RoundToInt(Player->GetShield()),FMath::RoundToInt(Player->GetMaxShield())),FLinearColor(0.35f,.7f,1.f));
+        DrawLine(156,FString::Printf(TEXT("STAMINA: %d / %d"),FMath::RoundToInt(Player->GetStamina()),FMath::RoundToInt(Player->GetMaxStamina())),FLinearColor(0.3f,.8f,1.f));
+        DrawLine(190,FString::Printf(TEXT("SAFE AREA RADIUS: %d"),FMath::RoundToInt(Player->GetSafeZoneRadius())),FLinearColor(0.2f,.85f,.8f));
     }
     TArray<AActor*> Bots; UGameplayStatics::GetAllActorsOfClass(GetWorld(),ALZBotCharacter::StaticClass(),Bots); int32 Alive=0; for(AActor* A:Bots)if(A&&!Cast<ALZBotCharacter>(A)->IsEliminated())++Alive;
-    FCanvasTextItem Count(FVector2D(32,190),FText::FromString(FString::Printf(TEXT("RIVALS LEFT: %d"),Alive)),F,FLinearColor(1.f,.8f,.25f)); Canvas->DrawItem(Count);
+    FCanvasTextItem Count(FVector2D(32,224),FText::FromString(FString::Printf(TEXT("RIVALS LEFT: %d"),Alive)),F,FLinearColor(1.f,.8f,.25f)); Canvas->DrawItem(Count);
     if(Player&&Player->IsEliminated()){ FCanvasTextItem End(FVector2D(Canvas->SizeX*.42f,Canvas->SizeY*.45f),FText::FromString(TEXT("MATCH OVER - PRESS R TO RESTART")),F,FLinearColor::Red); Canvas->DrawItem(End); }
     else if(Alive==0){ FCanvasTextItem Win(FVector2D(Canvas->SizeX*.42f,Canvas->SizeY*.45f),FText::FromString(TEXT("AREA CLEARED - YOU WIN")),F,FLinearColor::Green); Canvas->DrawItem(Win); }
     if(GetWorld()&&GetWorld()->IsPaused())

@@ -17,6 +17,16 @@ ALZPickup::ALZPickup()
 void ALZPickup::OnPickupOverlap(UPrimitiveComponent*,AActor* OtherActor,UPrimitiveComponent*,int32,bool,const FHitResult&)
 {
     ALZCharacter* Character=Cast<ALZCharacter>(OtherActor);
-    if(Character&&Character->IsPlayerControlled()&&!Character->IsEliminated()&&Character->GetHealth()<Character->GetMaxHealth())
-    { Character->ApplyHealing(HealAmount); Destroy(); }
+    if(!Character||!Character->IsPlayerControlled()||Character->IsEliminated())return;
+    if(PickupType==ELZPickupType::Healing)
+    {
+        if(Character->GetHealth()>=Character->GetMaxHealth())return;
+        Character->ApplyHealing(HealAmount);
+    }
+    else
+    {
+        if(Character->GetShield()>=Character->GetMaxShield())return;
+        Character->ApplyShield(ShieldAmount);
+    }
+    Destroy();
 }

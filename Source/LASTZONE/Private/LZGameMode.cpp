@@ -36,7 +36,7 @@ void ALZGameMode::SpawnBots()
 }
 void ALZGameMode::SpawnPickups()
 {
-    for(int32 I=0;I<8;++I){ const float A=2.f*PI*I/8.f+PI/8.f; const FVector P(FMath::Cos(A)*720.f,FMath::Sin(A)*720.f,55.f); GetWorld()->SpawnActor<ALZPickup>(ALZPickup::StaticClass(),P,FRotator::ZeroRotator); }
+    for(int32 I=0;I<8;++I){ const float A=2.f*PI*I/8.f+PI/8.f; const FVector P(FMath::Cos(A)*720.f,FMath::Sin(A)*720.f,55.f); if(ALZPickup* Pickup=GetWorld()->SpawnActor<ALZPickup>(ALZPickup::StaticClass(),P,FRotator::ZeroRotator)) Pickup->SetPickupType(I%2==0?ELZPickupType::Healing:ELZPickupType::Shield); }
 }
 AActor* ALZGameMode::ChoosePlayerStart_Implementation(AController* Player)
 {

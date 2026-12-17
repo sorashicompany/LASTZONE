@@ -14,8 +14,11 @@ public:
     UFUNCTION(BlueprintCallable, Category="LASTZONE|Match") void ReceiveZoneDamage(float Amount);
     UFUNCTION(BlueprintCallable, Category="LASTZONE|Match") void ApplyTagHit(float Amount);
     UFUNCTION(BlueprintCallable, Category="LASTZONE|Match") void ApplyHealing(float Amount);
+    UFUNCTION(BlueprintCallable, Category="LASTZONE|Match") void ApplyShield(float Amount);
     float GetHealth() const { return Health; }
     float GetMaxHealth() const { return MaxHealth; }
+    float GetShield() const { return Shield; }
+    float GetMaxShield() const { return MaxShield; }
     float GetStamina() const { return Stamina; }
     float GetMaxStamina() const { return MaxStamina; }
     float GetSafeZoneRadius() const;
@@ -35,11 +38,13 @@ protected:
     UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Camera;
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Match") float MaxHealth = 100.f;
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Match") float TagRange = 260.f;
+    UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Match") float MaxShield = 50.f;
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Movement") float MaxStamina = 100.f;
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Movement") float SprintDrainPerSecond = 24.f;
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Movement") float StaminaRegenPerSecond = 18.f;
     UPROPERTY(EditDefaultsOnly, Category="LASTZONE|Combat") float TagCooldownSeconds = 0.8f;
     float Health = 100.f;
+    float Shield = 0.f;
     float Stamina = 100.f;
     float TagCooldown = 0.f;
     bool bSprinting = false;

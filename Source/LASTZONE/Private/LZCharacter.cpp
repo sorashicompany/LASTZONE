@@ -62,13 +62,14 @@ void ALZCharacter::SetupPlayerInputComponent(UInputComponent* I)
     FInputActionBinding& RestartBinding=I->BindAction("Restart",IE_Pressed,this,&ALZCharacter::RestartMatch); RestartBinding.bExecuteWhenPaused=true;
 }
 void ALZCharacter::MoveForward(float V){ if(!bEliminated&&Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::X),V); }
-void ALZCharacter::MoveRight(float V){ if(Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::Y),V); }
+void ALZCharacter::MoveRight(float V){ if(!bEliminated&&Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::Y),V); }
 void ALZCharacter::SprintOn(){ if(!bEliminated&&Stamina>1.f){bSprinting=true;GetCharacterMovement()->MaxWalkSpeed=700.f;} }
 void ALZCharacter::SprintOff(){bSprinting=false;GetCharacterMovement()->MaxWalkSpeed=450.f;}
 void ALZCharacter::CameraToggle(){bFP=!bFP; Boom->TargetArmLength=bFP?0.f:320.f; Camera->SetRelativeLocation(bFP?FVector(0,0,12):FVector::ZeroVector);}
-void ALZCharacter::ReceiveZoneDamage(float Amount){ if(bEliminated||Amount<=0.f)return; Health=FMath::Max(0.f,Health-Amount); if(Health<=0.f){bEliminated=true; SprintOff(); GetCharacterMovement()->DisableMovement();}}
+void ALZCharacter::ReceiveZoneDamage(float Amount){ if(bEliminated||Amount<=0.f)return; const float Absorbed=FMath::Min(Shield,Amount); Shield-=Absorbed; Amount-=Absorbed; Health=FMath::Max(0.f,Health-Amount); if(Health<=0.f){bEliminated=true; SprintOff(); GetCharacterMovement()->DisableMovement();}}
 void ALZCharacter::ApplyTagHit(float Amount){ if(bEliminated||Amount<=0.f)return; ReceiveZoneDamage(Amount); }
 void ALZCharacter::ApplyHealing(float Amount){ if(!bEliminated&&Amount>0.f) Health=FMath::Min(MaxHealth,Health+Amount); }
+void ALZCharacter::ApplyShield(float Amount){ if(!bEliminated&&Amount>0.f) Shield=FMath::Min(MaxShield,Shield+Amount); }
 void ALZCharacter::TryTag()
 {
     if(bEliminated||TagCooldown>0.f)return;
