@@ -5,6 +5,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
+#include "Components/StaticMeshComponent.h"
+#include "UObject/ConstructorHelpers.h"
 ALZCharacter::ALZCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
@@ -13,6 +15,18 @@ ALZCharacter::ALZCharacter()
     Camera=CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
     Camera->SetupAttachment(Boom); Camera->bUsePawnControlRotation=false;
     GetCharacterMovement()->bOrientRotationToMovement=true; GetCharacterMovement()->MaxWalkSpeed=450.f;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BodyMeshAsset(TEXT("/Engine/BasicShapes/Cube.Cube"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> HeadMeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    UStaticMeshComponent* BodyVisual=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyVisual"));
+    BodyVisual->SetupAttachment(RootComponent);
+    if(BodyMeshAsset.Succeeded()) BodyVisual->SetStaticMesh(BodyMeshAsset.Object);
+    BodyVisual->SetRelativeLocation(FVector(0,0,28)); BodyVisual->SetRelativeScale3D(FVector(.42f,.34f,.68f));
+    BodyVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    UStaticMeshComponent* HeadVisual=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("HeadVisual"));
+    HeadVisual->SetupAttachment(RootComponent);
+    if(HeadMeshAsset.Succeeded()) HeadVisual->SetStaticMesh(HeadMeshAsset.Object);
+    HeadVisual->SetRelativeLocation(FVector(0,0,83)); HeadVisual->SetRelativeScale3D(FVector(.28f));
+    HeadVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 void ALZCharacter::BeginPlay(){ Super::BeginPlay(); Health=MaxHealth; }
 float ALZCharacter::GetSafeZoneRadius() const
