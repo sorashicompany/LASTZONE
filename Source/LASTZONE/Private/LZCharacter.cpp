@@ -1,0 +1,9 @@
+#include "LZCharacter.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+ALZCharacter::ALZCharacter(){ Boom=CreateDefaultSubobject<USpringArmComponent>(TEXT("Boom")); Boom->SetupAttachment(RootComponent); Boom->TargetArmLength=320.f; Boom->bUsePawnControlRotation=true; Camera=CreateDefaultSubobject<UCameraComponent>(TEXT("Camera")); Camera->SetupAttachment(Boom); Camera->bUsePawnControlRotation=false; GetCharacterMovement()->bOrientRotationToMovement=true; GetCharacterMovement()->MaxWalkSpeed=450.f; }
+void ALZCharacter::SetupPlayerInputComponent(UInputComponent* I){ Super::SetupPlayerInputComponent(I); I->BindAxis("MoveForward",this,&ALZCharacter::MoveForward); I->BindAxis("MoveRight",this,&ALZCharacter::MoveRight); I->BindAxis("Turn",this,&APawn::AddControllerYawInput); I->BindAxis("LookUp",this,&APawn::AddControllerPitchInput); I->BindAction("Jump",IE_Pressed,this,&ACharacter::Jump); I->BindAction("Jump",IE_Released,this,&ACharacter::StopJumping); I->BindAction("Sprint",IE_Pressed,this,&ALZCharacter::SprintOn); I->BindAction("Sprint",IE_Released,this,&ALZCharacter::SprintOff); I->BindAction("CameraToggle",IE_Pressed,this,&ALZCharacter::CameraToggle); }
+void ALZCharacter::MoveForward(float V){ if(Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::X),V); }
+void ALZCharacter::MoveRight(float V){ if(Controller&&FMath::Abs(V)>KINDA_SMALL_NUMBER) AddMovementInput(FRotationMatrix(FRotator(0,Controller->GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::Y),V); }
+void ALZCharacter::SprintOn(){GetCharacterMovement()->MaxWalkSpeed=700.f;} void ALZCharacter::SprintOff(){GetCharacterMovement()->MaxWalkSpeed=450.f;} void ALZCharacter::CameraToggle(){bFP=!bFP; Boom->TargetArmLength=bFP?0.f:320.f; Camera->SetRelativeLocation(bFP?FVector(0,0,12):FVector::ZeroVector);}

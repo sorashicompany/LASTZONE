@@ -1,0 +1,2 @@
+using UnrealBuildTool;
+public class LASTZONETarget : TargetRules { public LASTZONETarget(TargetInfo Target) : base(Target) { Type = TargetType.Game; DefaultBuildSettings = BuildSettingsVersion.V5; IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8; ExtraModuleNames.Add("LASTZONE"); } }

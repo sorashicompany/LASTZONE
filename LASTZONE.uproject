@@ -1,0 +1,7 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "LAST ZONE prototype",
+  "Modules": [{ "Name": "LASTZONE", "Type": "Runtime", "LoadingPhase": "Default" }]
+}
