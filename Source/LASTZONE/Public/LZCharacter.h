@@ -32,6 +32,7 @@ protected:
     void SprintOff();
     void CrouchOn();
     void CrouchOff();
+    void Dodge();
     void CameraToggle();
     void TryTag();
     void TogglePause();
@@ -49,6 +50,8 @@ protected:
     float Shield = 0.f;
     float Stamina = 100.f;
     float TagCooldown = 0.f;
+    float DodgeCooldown = 0.f;
+    FVector LastMoveDirection = FVector::ForwardVector;
     bool bSprinting = false;
     bool bCrouchHeld = false;
     bool bFP = false;

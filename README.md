@@ -7,6 +7,7 @@ A local, offline Unreal Engine 5.8 C++ arena-survival prototype for Windows.
 - WASD movement, mouse look, Space jump, Shift sprint.
 - Sprint consumes stamina; stamina regenerates while not sprinting. Sprinting smoothly widens the camera field of view.
 - Hold Left Ctrl to crouch; crouching reduces movement speed and cancels sprint.
+- Press Q to dodge in the last movement direction. Dodging uses 20 stamina, has a short cooldown and is disabled in mid-air.
 - Tuned acceleration, braking, ground friction, air control and jump impulse for more responsive movement.
 - Mouse look sensitivity has a lower default scale for finer camera control.
 - Runtime-generated arena floor, perimeter walls and cover blocks.
